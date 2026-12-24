@@ -11,17 +11,14 @@ android {
         applicationId = "com.autolyrics"
         minSdk = 26
         targetSdk = 34
-        versionCode = 30
-        versionName = "1.9.6"
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
-
     buildTypes {
-        debug {
-                    }
         release {
             isMinifyEnabled = true
-                        proguardFiles(
+            proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
@@ -44,21 +41,11 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
-
-    // Android Auto - MediaBrowserService
     implementation("androidx.media:media:1.7.0")
-
-    // Networking
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.10.1")
-
-    // Color extraction from album art
     implementation("androidx.palette:palette-ktx:1.0.0")
-
-    // ML Kit — on-device language detection & translation
     implementation("com.google.mlkit:language-id:17.0.6")
     implementation("com.google.mlkit:translate:17.0.3")
-
-    // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }
