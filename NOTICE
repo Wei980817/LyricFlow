@@ -1,0 +1,6 @@
+LyricFlow incorporates source code from Auto Lyrics:
+https://github.com/GitUpGitUp/auto-lyrics
+
+The upstream repository identifies its project license as MIT. This adaptation retains the upstream source structure and attribution. The upstream signing keystore (app/signing.p12) is intentionally excluded.
+
+LyricFlow-specific changes are maintained in this repository.

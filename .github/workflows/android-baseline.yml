@@ -1,9 +1,9 @@
-name: Android baseline build
+name: Android APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,34 +12,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out LyricFlow
+      - name: Checkout LyricFlow
         uses: actions/checkout@v4
-
-      - name: Check out upstream Android Auto lyrics baseline
-        uses: actions/checkout@v4
-        with:
-          repository: GitUpGitUp/auto-lyrics
-          path: upstream
-          persist-credentials: false
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Make Gradle wrapper executable
-        working-directory: upstream
-        run: chmod +x ./gradlew
-
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle 8.4
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
       - name: Build debug APK
-        working-directory: upstream
-        run: ./gradlew --no-daemon assembleDebug
-
-      - name: Upload baseline APK
+        run: gradle --no-daemon assembleDebug
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: lyricflow-baseline-debug
-          path: upstream/app/build/outputs/apk/debug/*.apk
+          name: LyricFlow-debug
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14

@@ -1,32 +1,27 @@
 # LyricFlow
 
-LyricFlow is an Android Auto lyric companion for music playing on the phone.
+LyricFlow is an Android companion app for showing synchronized lyrics on a phone and Android Auto.
 
-## Target experience
+## Current foundation
 
-- Detect the active Android media session (including Spotify and YouTube Music when they expose metadata).
-- Find timestamped lyrics from LRCLIB.
-- Show the current lyric line and its Simplified Chinese translation on Android Auto.
-- Provide a phone companion screen for setup and lyric preview.
+This repository incorporates the Android Auto lyrics foundation from [GitUpGitUp/auto-lyrics](https://github.com/GitUpGitUp/auto-lyrics), which detects active media sessions (including Spotify and YouTube Music), looks up timed lyrics, and provides a phone companion screen.
 
-## Development status
+LyricFlow's translation target is Simplified Chinese. The translation implementation uses Google's on-device ML Kit Translation models; the first translation for a language downloads its model and requires an internet connection. After the model is installed, translation can run on-device.
 
-This repository has been created and the first build pipeline is being established. The initial CI job builds the upstream open-source Android Auto lyrics baseline from [GitUpGitUp/auto-lyrics](https://github.com/GitUpGitUp/auto-lyrics) so we can verify the Android Auto toolchain before bringing the implementation into this repository and adding bilingual translation.
+## Build
 
-**The first CI artifact is a baseline test build, not yet the finished LyricFlow app.** It does not yet include the requested two-line original + Chinese translation feature.
+The GitHub Actions workflow builds a debug APK on pushes to `main` and via manual dispatch. Download the `LyricFlow-debug` artifact from the workflow run.
 
-## First-time Android Auto testing
+## Setup on Android
 
-For sideloaded development builds, Android Auto may require Developer mode and the "Unknown sources" developer setting. The app must be tested while parked. Android Auto imposes driver-distraction and app-category restrictions; Play Store distribution requires separate review.
+1. Install the debug APK.
+2. Open LyricFlow and grant Notification Access when prompted.
+3. Start playback in Spotify or YouTube Music.
+4. Connect Android Auto. If the app is sideloaded and does not appear, enable Android Auto developer mode and the Unknown sources option.
 
-## Upstream
+## Notes
 
-The initial technical baseline is based on the MIT-licensed [Auto Lyrics](https://github.com/GitUpGitUp/auto-lyrics) project. Its license and notices must be retained when source files are incorporated.
-
-## Planned milestones
-
-1. Verify baseline Android Auto APK build.
-2. Import and maintain the Android source in this repository.
-3. Add original lyric + Simplified Chinese translation as a two-line display.
-4. Add Thai, Korean and English translation support with on-device/free-first translation.
-5. Test Spotify and YouTube Music media-session compatibility on a Samsung device and a real Android Auto head unit.
+- Timed lyric availability depends on the upstream lyric providers and the track metadata.
+- Machine translation quality varies by language and lyric phrasing.
+- Android Auto controls which templates third-party apps may display; the app cannot draw arbitrary overlays over the car interface.
+- This project is an independent adaptation. The upstream project's source is MIT-licensed; see NOTICE for attribution. No upstream signing keystore is included.
