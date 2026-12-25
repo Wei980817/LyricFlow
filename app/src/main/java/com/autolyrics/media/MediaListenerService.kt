@@ -10,6 +10,7 @@ import android.service.notification.StatusBarNotification
 class MediaListenerService : NotificationListenerService() {
 
     private lateinit var sessionManager: MediaSessionManager
+    private var selectedController: MediaController? = null
 
     private val sessionsListener =
         MediaSessionManager.OnActiveSessionsChangedListener { controllers ->
@@ -37,13 +38,20 @@ class MediaListenerService : NotificationListenerService() {
         try {
             sessionManager.removeOnActiveSessionsChangedListener(sessionsListener)
         } catch (_: Exception) { }
+        selectedController = null
+        MediaTracker.getInstance(this).onMediaSessionChanged(null)
     }
 
+    // Do not query and re-register media sessions for every notification.
+    // NotificationListenerService receives notifications from many unrelated apps;
+    // active-session and MediaController callbacks are sufficient for media updates.
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
-        updateSessions()
+        // Intentionally ignored.
     }
 
-    override fun onNotificationRemoved(sbn: StatusBarNotification?) {}
+    override fun onNotificationRemoved(sbn: StatusBarNotification?) {
+        // Intentionally ignored.
+    }
 
     private fun updateSessions() {
         try {
@@ -57,7 +65,10 @@ class MediaListenerService : NotificationListenerService() {
     private fun pickBestSession(controllers: List<MediaController>?) {
         val filtered = controllers?.filter { it.packageName != packageName }
         if (filtered.isNullOrEmpty()) {
-            MediaTracker.getInstance(this).onMediaSessionChanged(null)
+            if (selectedController != null) {
+                selectedController = null
+                MediaTracker.getInstance(this).onMediaSessionChanged(null)
+            }
             return
         }
 
@@ -66,6 +77,11 @@ class MediaListenerService : NotificationListenerService() {
         }
 
         val best = playing ?: filtered.first()
+
+        // Avoid unregistering/registering the same MediaController repeatedly.
+        if (selectedController?.sessionToken == best.sessionToken) return
+
+        selectedController = best
         MediaTracker.getInstance(this).onMediaSessionChanged(best)
     }
 }
