@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#121212">
+    android:background="#0B0B10">
 
     <!-- App Bar -->
     <LinearLayout
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#1E1E2E"
+        android:background="#171722"
         android:elevation="4dp"
         android:padding="20dp">
 
@@ -20,7 +20,7 @@
             android:id="@+id/tv_app_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Auto Lyrics"
+            android:text="LyricFlow"
             android:textColor="#E0E0FF"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -30,7 +30,7 @@
             android:id="@+id/tv_app_subtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Synced lyrics on Android Auto"
+            android:text="Live bilingual lyrics  •  Android Auto"
             android:textColor="#8888AA"
             android:textSize="14sp"
             android:paddingTop="4dp" />
@@ -72,8 +72,8 @@
 
         <ImageView
             android:id="@+id/iv_album_art"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
             android:scaleType="centerCrop"
             android:visibility="gone"
             android:layout_marginEnd="12dp"
@@ -89,8 +89,8 @@
                 android:id="@+id/tv_track"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#BB86FC"
-                android:textSize="16sp"
+                android:textColor="#B69CFF"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 android:lineSpacingExtra="3dp"
                 android:maxLines="2"
