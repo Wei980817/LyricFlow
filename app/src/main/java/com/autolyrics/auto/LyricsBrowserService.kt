@@ -481,12 +481,12 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
                 metaBuilder.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, track.durationMs)
             }
 
-            val displayTitle = if (track.artist.isNotBlank()) {
-                "${track.title} — ${track.artist}"
-            } else {
+            // Keep title and artist in their dedicated Android Auto metadata fields.
+            // The current bilingual lyric remains the display subtitle.
+            metaBuilder.putString(
+                MediaMetadataCompat.METADATA_KEY_DISPLAY_TITLE,
                 track.title
-            }
-            metaBuilder.putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_TITLE, displayTitle)
+            )
         }
 
         val art = state.albumArt ?: lastAlbumArt
