@@ -177,12 +177,12 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
                 items.add(buildTextItem("error", "Error loading lyrics"))
             }
             LyricsStatus.FOUND -> {
-                addTrackHeader(state, items)
+                // Put the live lyric rows first so the car UI prioritizes lyrics.
                 buildWindowedLyrics(state, items)
+                addTrackHeader(state, items)
                 items.add(buildBrowsableItem(SYNC_MENU_ID, "⟳ Sync", "Adjust offset"))
             }
             LyricsStatus.PLAIN_ONLY -> {
-                addTrackHeader(state, items)
                 if (state.lines.isEmpty()) {
                     items.add(buildTextItem("empty", "♪"))
                 } else {
@@ -207,6 +207,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
                         items.add(buildTextItem("line_$i", "    $text", pad = true, subtitle = trans))
                     }
                 }
+                addTrackHeader(state, items)
                 items.add(buildBrowsableItem(SYNC_MENU_ID, "⟳ Sync", "Adjust offset"))
             }
         }
@@ -319,7 +320,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
         for (i in adjustedStart until windowEnd) {
             val line = lines[i]
             val isCurrent = i == aaCurrentIdx
-            val prefix = if (isCurrent) "●  NOW  ·  " else "   "
+            "val prefix = if (isCurrent) "▶  " else "   "
 
             val text = if (isCurrent && aaKaraokeEnabled && line.words.isNotEmpty()) {
                 buildKaraokeText(line, i, posMs, BROWSE_KARAOKE_WINDOW_MS)
@@ -482,7 +483,10 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
                 metaBuilder.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, track.durationMs)
             }
 
-            val displayTitle = if (track.artist.isNotBlank()) {
+            // Android Auto renders DISPLAY_TITLE more prominently than DISPLAY_SUBTITLE.
+            // Use the active lyric as the visual headline; keep track details below it.
+            val liveLyric = getSubtitleText(state).substringBefore('\n').takeIf { it.isNotBlank() }
+            val displayTitle = liveLyric ?: if (track.artist.isNotBlank()) {
                 "${track.title} — ${track.artist}"
             } else {
                 track.title
@@ -511,10 +515,15 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
         val metaBuilder = buildBaseMetadata(state)
 
         val subtitleText = getSubtitleText(state)
-        if (subtitleText.isNotBlank()) {
+        val translation = subtitleText.substringAfter('\n', "").trim()
+        val trackDetails = state.track?.let { track ->
+            if (track.artist.isNotBlank()) "${track.title} — ${track.artist}" else track.title
+        }.orEmpty()
+        val secondaryText = listOf(translation, trackDetails).filter { it.isNotBlank() }.joinToString("\n")
+        if (secondaryText.isNotBlank()) {
             metaBuilder.putString(
                 MediaMetadataCompat.METADATA_KEY_DISPLAY_SUBTITLE,
-                subtitleText
+                secondaryText
             )
         }
         lastSubtitleText = subtitleText
@@ -533,10 +542,15 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
         lastSubtitleText = subtitleText
 
         val metaBuilder = buildBaseMetadata(state)
-        if (subtitleText.isNotBlank()) {
+        val translation = subtitleText.substringAfter('\n', "").trim()
+        val trackDetails = state.track?.let { track ->
+            if (track.artist.isNotBlank()) "${track.title} — ${track.artist}" else track.title
+        }.orEmpty()
+        val secondaryText = listOf(translation, trackDetails).filter { it.isNotBlank() }.joinToString("\n")
+        if (secondaryText.isNotBlank()) {
             metaBuilder.putString(
                 MediaMetadataCompat.METADATA_KEY_DISPLAY_SUBTITLE,
-                subtitleText
+                secondaryText
             )
         }
         mediaSession.setMetadata(metaBuilder.build())
