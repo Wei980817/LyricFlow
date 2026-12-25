@@ -14,7 +14,20 @@
         android:orientation="vertical"
         android:background="#171722"
         android:elevation="4dp"
-        android:padding="20dp">
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MUSIC  /  LIVE LYRICS"
+            android:textColor="#9A83D8"
+            android:textSize="10sp"
+            android:letterSpacing="0.18"
+            android:fontFamily="sans-serif-medium"
+            android:paddingBottom="5dp" />
 
         <TextView
             android:id="@+id/tv_app_title"
@@ -22,7 +35,7 @@
             android:layout_height="wrap_content"
             android:text="LyricFlow"
             android:textColor="#E0E0FF"
-            android:textSize="24sp"
+            android:textSize="28sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif-medium" />
 
@@ -32,8 +45,8 @@
             android:layout_height="wrap_content"
             android:text="Live bilingual lyrics  •  Android Auto"
             android:textColor="#8888AA"
-            android:textSize="14sp"
-            android:paddingTop="4dp" />
+            android:textSize="13sp"
+            android:paddingTop="5dp" />
     </LinearLayout>
 
     <!-- Permission Status -->
@@ -60,20 +73,33 @@
         android:visibility="gone" />
 
     <!-- Track Info + Album Art + Source -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NOW PLAYING"
+        android:textColor="#85839B"
+        android:textSize="10sp"
+        android:letterSpacing="0.16"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="7dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
+        android:background="@drawable/bg_source_pill"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:padding="12dp">
 
         <ImageView
             android:id="@+id/iv_album_art"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
             android:scaleType="centerCrop"
             android:visibility="gone"
             android:layout_marginEnd="12dp"
@@ -90,7 +116,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="#B69CFF"
-                android:textSize="17sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:lineSpacingExtra="3dp"
                 android:maxLines="2"
@@ -455,6 +481,18 @@
         android:layout_marginEnd="16dp" />
 
     <!-- Lyrics -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="LYRICS"
+        android:textColor="#85839B"
+        android:textSize="10sp"
+        android:letterSpacing="0.18"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="2dp" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -470,10 +508,13 @@
                 android:id="@+id/tv_lyrics"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="20dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="28dp"
                 android:textColor="#CCCCDD"
-                android:textSize="16sp"
-                android:lineSpacingExtra="6dp"
+                android:textSize="17sp"
+                android:lineSpacingExtra="8dp"
                 android:fontFamily="sans-serif"
                 android:gravity="center_horizontal"
                 android:text="Play a song to see lyrics here.\n\nLyrics will also appear on Android Auto." />
@@ -506,9 +547,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#1A1A2A"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
+        android:background="#171722"
+        android:elevation="6dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
