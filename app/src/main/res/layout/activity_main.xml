@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0B0B10">
+    android:background="#080B12">
 
     <!-- App Bar -->
     <LinearLayout
@@ -12,18 +12,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#171722"
-        android:elevation="4dp"
-        android:paddingStart="22dp"
-        android:paddingEnd="22dp"
-        android:paddingTop="22dp"
-        android:paddingBottom="22dp">
+        android:background="#111827"
+        android:elevation="8dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="18dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="YOUR MUSIC  •  YOUR LYRICS"
-            android:textColor="#9A83D8"
+            android:textColor="#66E3D1"
             android:textSize="10sp"
             android:letterSpacing="0.18"
             android:fontFamily="sans-serif-medium"
@@ -34,8 +34,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="LyricFlow"
-            android:textColor="#E0E0FF"
-            android:textSize="30sp"
+            android:textColor="#F2F5FF"
+            android:textSize="34sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif-medium" />
 
@@ -44,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Bilingual lyrics, in sync with your music"
-            android:textColor="#8888AA"
+            android:textColor="#9AA8BE"
             android:textSize="13sp"
             android:paddingTop="5dp" />
     </LinearLayout>
@@ -57,6 +57,7 @@
         android:padding="14dp"
         android:textColor="#FFFFFF"
         android:textSize="14sp"
+        android:background="@drawable/bg_track_card"
         android:gravity="center"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
@@ -76,8 +77,8 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="NOW PLAYING"
-        android:textColor="#85839B"
+        android:text="NOW PLAYING  /  CURRENT TRACK"
+        android:textColor="#66E3D1"
         android:textSize="10sp"
         android:letterSpacing="0.16"
         android:fontFamily="sans-serif-medium"
@@ -90,16 +91,16 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="@drawable/bg_source_pill"
+        android:background="@drawable/bg_track_card"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="10dp"
-        android:padding="14dp">
+        android:layout_marginBottom="14dp"
+        android:padding="16dp">
 
         <ImageView
             android:id="@+id/iv_album_art"
-            android:layout_width="104dp"
-            android:layout_height="104dp"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
             android:scaleType="centerCrop"
             android:visibility="gone"
             android:layout_marginEnd="12dp"
@@ -115,8 +116,8 @@
                 android:id="@+id/tv_track"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#B69CFF"
-                android:textSize="19sp"
+                android:textColor="#D6C8FF"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 android:lineSpacingExtra="3dp"
                 android:maxLines="2"
@@ -185,7 +186,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#1A1A2A"
+        android:background="#151C2B"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:paddingTop="10dp"
@@ -484,8 +485,8 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="LYRICS"
-        android:textColor="#85839B"
+        android:text="LIVE LYRICS  /  ORIGINAL + 中文"
+        android:textColor="#66E3D1"
         android:textSize="10sp"
         android:letterSpacing="0.18"
         android:fontFamily="sans-serif-medium"
@@ -496,7 +497,11 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:background="@drawable/bg_lyrics_panel"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp">
 
         <ScrollView
             android:id="@+id/scroll_lyrics"
@@ -508,10 +513,10 @@
                 android:id="@+id/tv_lyrics"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="24dp"
-                android:paddingEnd="24dp"
-                android:paddingTop="24dp"
-                android:paddingBottom="32dp"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
+                android:paddingTop="30dp"
+                android:paddingBottom="40dp"
                 android:textColor="#CCCCDD"
                 android:textSize="18sp"
                 android:lineSpacingExtra="10dp"
@@ -547,10 +552,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#171722"
-        android:elevation="6dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp">
+        android:background="#111827"
+        android:elevation="10dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
 
         <LinearLayout
             android:layout_width="match_parent"
