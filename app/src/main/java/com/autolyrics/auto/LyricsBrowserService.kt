@@ -320,7 +320,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
         for (i in adjustedStart until windowEnd) {
             val line = lines[i]
             val isCurrent = i == aaCurrentIdx
-            "val prefix = if (isCurrent) "▶  " else "   "
+            val prefix = if (isCurrent) "▶  " else "   "
 
             val text = if (isCurrent && aaKaraokeEnabled && line.words.isNotEmpty()) {
                 buildKaraokeText(line, i, posMs, BROWSE_KARAOKE_WINDOW_MS)
