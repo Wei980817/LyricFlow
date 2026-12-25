@@ -66,7 +66,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
         private const val SYNC_STEP_MS = 50L
         private const val WINDOW_SIZE = 3
         private const val PLAIN_WINDOW_SIZE = 4
-        private const val PAD_WIDTH = 60
+        private const val PAD_WIDTH = 0
         private const val NOTIFY_THROTTLE_MS = 500L
         private const val BROWSE_KARAOKE_WINDOW_MS = 600L
         private const val SUBTITLE_KARAOKE_WINDOW_MS = 300L
@@ -319,7 +319,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
         for (i in adjustedStart until windowEnd) {
             val line = lines[i]
             val isCurrent = i == aaCurrentIdx
-            val prefix = if (isCurrent) "▶  " else "    "
+            val prefix = if (isCurrent) "●  NOW  ·  " else "   "
 
             val text = if (isCurrent && aaKaraokeEnabled && line.words.isNotEmpty()) {
                 buildKaraokeText(line, i, posMs, BROWSE_KARAOKE_WINDOW_MS)
@@ -328,7 +328,8 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
             }
 
             val trans = state.translatedLines?.getOrNull(i)?.takeIf { it.isNotBlank() }
-            items.add(buildTextItem("line_$i", "$prefix$text", pad = true, subtitle = trans))
+            val rowSubtitle = trans?.let { "中文  ·  $it" } ?: if (isCurrent) "正在播放" else null
+            items.add(buildTextItem("line_$i", "$prefix$text", subtitle = rowSubtitle))
         }
     }
 
@@ -445,7 +446,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
                     line.text
                 }
                 val trans = state.translatedLines?.getOrNull(lineIdx)?.takeIf { it.isNotBlank() }
-                return if (trans != null) "$original\n$trans" else original
+                return if (trans != null) "$original\n中文  ·  $trans" else original
             }
         }
 
@@ -457,7 +458,7 @@ class LyricsBrowserService : MediaBrowserServiceCompat() {
             } else { 0 }
             val original = state.lines[idx].text
             val trans = state.translatedLines?.getOrNull(idx)?.takeIf { it.isNotBlank() }
-            return if (trans != null) "$original\n$trans" else original
+            return if (trans != null) "$original\n中文  ·  $trans" else original
         }
 
         return when (state.status) {
